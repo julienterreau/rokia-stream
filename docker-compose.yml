@@ -21,6 +21,17 @@ services:
     mem_limit: 512m
     cpus: 1.2
 
+  streamer-3:
+    build: .
+    restart: unless-stopped
+    environment:
+      - YOUTUBE_STREAM_KEY=${YOUTUBE_STREAM_KEY_3}
+      - MEDIA_DIR=/media/playlist-3
+    volumes:
+      - media:/media
+    mem_limit: 512m
+    cpus: 1.2
+
   files:
     image: filebrowser/filebrowser:v2
     # L'image récente refuse d'écrire dans les volumes créés en root.
