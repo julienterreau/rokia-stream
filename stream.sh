@@ -78,12 +78,13 @@ play() {
 }
 
 # Écran noir + silence quand il n'y a aucun fichier (garde le live ouvert)
+# -t 30 sur les deux entrées : sinon le silence est infini et le dossier n'est jamais relu.
 idle() {
   echo "Aucun fichier dans $DIR, écran noir 30 s…" >&2
   rm -f "$PROG"
   ffmpeg -nostdin -hide_banner -loglevel warning -re -t 30 \
     -f lavfi -i "color=c=black:s=1280x720:r=30" \
-    -f lavfi -i "anullsrc=r=44100:cl=stereo" \
+    -re -t 30 -f lavfi -i "anullsrc=r=44100:cl=stereo" \
     $VENC -b:v 300k -maxrate 300k -bufsize 600k $AENC -output_ts_offset "$OFFSET" -progress "$PROG" $MUX -
 }
 
